@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SOIL CRC BCA Tool User Guide</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <div class="brand-badge">BCA</div>
+        <div>
+          <div class="brand-title">SOIL CRC BCA Tool User Guide</div>
+          <div class="brand-subtitle">Step-by-step guidance for preparing, uploading, and interpreting workbook data</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="index.html">Back to tool</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-shell">
+    <section class="card">
+      <h1>Using the official workbook</h1>
+      <ol class="workflow-list">
+        <li>Download the official Excel template from the tool.</li>
+        <li>Enter one row per replicate plot in the <strong>Trial_Data</strong> sheet.</li>
+        <li>Keep the column headers unchanged so the parser can recognise the workbook correctly.</li>
+        <li>Use the <strong>Data_Dictionary</strong> sheet as a reference for variable names, units, and entry rules.</li>
+        <li>Upload the completed workbook and review the validation messages before running the analysis.</li>
+      </ol>
+    </section>
+
+    <section class="grid-2">
+      <article class="card">
+        <h2>Minimum fields required for analysis</h2>
+        <ul class="workflow-list">
+          <li>Treatment ID</li>
+          <li>Amendment Name</li>
+          <li>Crop_yield_t_ha</li>
+          <li>Total Farm Costs_per_ha</li>
+        </ul>
+        <p class="muted">Replicate ID and Practice Change Label are strongly recommended because they improve interpretation and validation.</p>
+      </article>
+      <article class="card">
+        <h2>Control treatment</h2>
+        <p>The tool tries to detect the control automatically using labels such as <strong>Control</strong>, <strong>No change</strong>, or a treatment code such as <strong>T00</strong>. If the wrong control is selected, choose the correct one manually in the Data tab.</p>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>How the BCA calculations are produced</h2>
+      <p>For each treatment, replicate rows are grouped together and averaged. The selected grain price converts average yield into annual benefits. Average total cost per hectare is used as the annual cost. These annual values are then discounted across the selected time horizon using the chosen rate structure.</p>
+      <p>The report presents present value of benefits, present value of costs, net present value, benefit-cost ratio, and gross profit margin. Treatment rankings are based on net present value under the current assumptions.</p>
+    </section>
+
+    <section class="grid-2">
+      <article class="card">
+        <h2>Why results may be missing</h2>
+        <ul class="workflow-list">
+          <li>The workbook is not based on the official template.</li>
+          <li>The required sheet is empty or the header row was changed.</li>
+          <li>Yield or total cost cells contain non-numeric text.</li>
+          <li>A control treatment was not detected or selected.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h2>Sensitivity analysis</h2>
+        <p>The sensitivity tab lets you enter alternative grain prices, discount rates, and cost or benefit adjustments directly. This is useful for checking whether your conclusions hold under different assumptions.</p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

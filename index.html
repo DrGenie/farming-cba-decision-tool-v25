@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SOIL CRC Benefit-Cost Analysis Tool</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <div class="brand-badge">BCA</div>
+        <div>
+          <div class="brand-title">SOIL CRC Benefit-Cost Analysis Tool</div>
+          <div class="brand-subtitle">Agricultural production analysis for replicated trial data</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="guide.html" target="_blank" rel="noopener">User guide</a>
+        <button class="btn btn-ghost" id="btnReset" type="button">Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tab-nav" aria-label="Main navigation">
+    <div class="container tab-list" role="tablist">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="intro" id="tab-intro">Introduction</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="data" id="tab-data">Data</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="results" id="tab-results">Results</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="sensitivity" id="tab-sensitivity">Sensitivity</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="report" id="tab-report">Report</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="help" id="tab-help">Help</button>
+    </div>
+  </nav>
+
+  <main id="main" class="container page-shell">
+    <section class="status-strip" aria-live="polite">
+      <div class="status-main">
+        <div class="status-title">Current status</div>
+        <div id="statusText" class="status-text">No workbook loaded yet. Upload the official template or load the example workbook to begin.</div>
+      </div>
+      <div class="status-pills">
+        <span class="pill">File: <strong id="metaFile">None</strong></span>
+        <span class="pill">Rows: <strong id="metaRows">0</strong></span>
+        <span class="pill">Treatments: <strong id="metaTreatments">0</strong></span>
+        <span class="pill">Control rows: <strong id="metaControls">0</strong></span>
+      </div>
+    </section>
+
+    <section class="tab-panel active" data-panel="intro">
+      <div class="hero card">
+        <div class="hero-copy">
+          <div class="eyebrow">SOIL CRC</div>
+          <h1>Benefit-Cost Analysis Tool for Agricultural Production</h1>
+          <p class="lead">A practical, professional decision-support tool for comparing trial treatments and management options using an agreed project spreadsheet template.</p>
+          <div class="hero-actions">
+            <button class="btn" type="button" data-goto="data">Open data workflow</button>
+            <a class="btn btn-secondary" href="soil_crc_bca_official_template.xlsx" download>Download official template</a>
+          </div>
+        </div>
+        <div class="hero-image-wrap">
+          <img src="assets/cover-page.png" alt="SOIL CRC BCA tool cover page" class="hero-image" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <h2>About this tool</h2>
+          <p>The Soil CRC BCA Tool was developed as part of the CRC High Performance Soils Project 1.2.008, packaging Soil CRC tools to enhance extension and adoption of improved soil management practices.</p>
+          <p><strong>Publisher and Developer:</strong> Frank Wogbe Agbola, The University of Newcastle, Australia.</p>
+          <p><strong>Co-Developer:</strong> Dr Mesfin Genie, The University of Newcastle, Australia.</p>
+          <p><strong>Contact:</strong> Frank.Agbola@newcastle.edu.au</p>
+        </article>
+        <article class="card">
+          <h2>How the workflow is designed</h2>
+          <ol class="workflow-list">
+            <li>Download the official project template and fill one row per replicate plot.</li>
+            <li>Upload the completed workbook in the Data tab.</li>
+            <li>Check the detected treatments, control, and assumptions.</li>
+            <li>Review rankings, treatment comparisons, sensitivity checks, and the printable report.</li>
+          </ol>
+          <p class="muted">The tool is built around the official template so that uploaded workbooks are interpreted consistently and reliably.</p>
+        </article>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <h3>Acknowledgements</h3>
+          <p>Thanks to the project team members, Simon Kruger, and representatives of Western Midlands Group, Riverine Plains Incorporated, Corrigin Farm Improvement Group, Agricultural Innovation Research &amp; Research Eyre, the University of Tasmania, and Murdoch University.</p>
+        </article>
+        <article class="card">
+          <h3>Disclaimer</h3>
+          <p>The CRC for High Performance Soils has endeavoured to ensure that the tool provides the benefits and costs of using soil amendments and management practices in crop production. The outputs should not be used as a substitute for independent professional advice.</p>
+        </article>
+        <article class="card">
+          <h3>Copyright</h3>
+          <p>Copyright to the Cooperative Research Centre for High Performance Soils. Future upgrades will be released through the publisher as the tool continues to evolve.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="tab-panel" data-panel="data" hidden>
+      <div class="grid-2 wide-left">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h1>Upload trial data</h1>
+              <p class="lead">Use the official Excel template for the most reliable workflow.</p>
+            </div>
+            <div class="inline-actions">
+              <a class="btn btn-secondary" href="soil_crc_bca_official_template.xlsx" download>Download template</a>
+              <button class="btn btn-secondary" id="btnLoadExample" type="button">Load example workbook</button>
+            </div>
+          </div>
+
+          <div class="upload-zone" id="uploadZone">
+            <input id="fileInput" type="file" accept=".xlsx,.xlsm,.csv,.tsv" />
+            <div class="upload-title">Upload the completed workbook</div>
+            <div class="upload-subtitle">Accepted formats: .xlsx, .xlsm, .csv, .tsv</div>
+          </div>
+
+          <div class="grid-2 compact-grid">
+            <div>
+              <label class="label" for="grainPrice">Grain price ($ per tonne)</label>
+              <input id="grainPrice" type="number" min="0" step="1" value="500" />
+            </div>
+            <div>
+              <label class="label" for="analysisYears">Analysis horizon (years)</label>
+              <input id="analysisYears" type="number" min="1" step="1" value="10" />
+            </div>
+            <div>
+              <label class="label" for="discountMode">Discounting mode</label>
+              <select id="discountMode">
+                <option value="constant">Constant rate</option>
+                <option value="increasing">Increasing rate</option>
+                <option value="declining">Declining rate</option>
+              </select>
+            </div>
+            <div>
+              <label class="label" for="initialRate">Initial discount rate (%)</label>
+              <input id="initialRate" type="number" step="0.1" value="5" />
+            </div>
+            <div>
+              <label class="label" for="laterRate">Later discount rate (%)</label>
+              <input id="laterRate" type="number" step="0.1" value="3" />
+            </div>
+            <div>
+              <label class="label" for="switchYear">Switch year</label>
+              <input id="switchYear" type="number" min="1" step="1" value="6" />
+            </div>
+          </div>
+
+          <div class="card-subtle">
+            <div class="row-split">
+              <div>
+                <h3 class="subhead">Detected control treatment</h3>
+                <div id="controlHelp" class="muted">The tool auto-detects a likely control and lets you change it if needed.</div>
+              </div>
+              <div class="control-select-wrap">
+                <select id="controlSelect"></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-subtle">
+            <h3 class="subhead">Validation messages</h3>
+            <div id="validationBox" class="message-list"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Workbook preview</h2>
+          <div id="schemaSummary" class="schema-summary"></div>
+          <div class="table-wrap">
+            <table class="table" id="previewTable">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" data-panel="results" hidden>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h1>Results</h1>
+            <p class="lead">Compare a selected treatment with the control or compare two treatments side by side.</p>
+          </div>
+          <button class="btn" id="btnRunAnalysis" type="button">Run analysis</button>
+        </div>
+
+        <div class="comparison-controls">
+          <div class="toggle-group" role="radiogroup" aria-label="Comparison mode">
+            <button class="toggle active" type="button" data-mode="control">Treatment vs control</button>
+            <button class="toggle" type="button" data-mode="sidebyside">Treatment vs treatment</button>
+          </div>
+          <div class="comparison-selects">
+            <div>
+              <label class="label" for="selectTreatmentA">Treatment A</label>
+              <select id="selectTreatmentA"></select>
+            </div>
+            <div>
+              <label class="label" for="selectTreatmentB">Treatment B</label>
+              <select id="selectTreatmentB"></select>
+            </div>
+          </div>
+        </div>
+
+        <div id="comparisonWarning" class="warning-banner" hidden></div>
+
+        <div class="kpi-grid" id="kpiGrid">
+          <div class="kpi-card">
+            <div class="kpi-label">Present value of benefits</div>
+            <div class="kpi-value" id="kpiBenefits">-</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Present value of costs</div>
+            <div class="kpi-value" id="kpiCosts">-</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Net present value</div>
+            <div class="kpi-value" id="kpiNpv">-</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Benefit-cost ratio</div>
+            <div class="kpi-value" id="kpiBcr">-</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Gross profit margin</div>
+            <div class="kpi-value" id="kpiGpm">-</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Replicate rows used</div>
+            <div class="kpi-value" id="kpiRows">-</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card-subtle">
+            <h3 class="subhead">Comparison summary</h3>
+            <div id="comparisonSummary" class="summary-text"></div>
+          </div>
+          <div class="card-subtle">
+            <h3 class="subhead">Assumptions used</h3>
+            <div id="assumptionsBox" class="summary-text"></div>
+          </div>
+        </div>
+
+        <div class="grid-2 wide-left">
+          <div class="card-subtle">
+            <h3 class="subhead">Treatment ranking</h3>
+            <div class="table-wrap">
+              <table class="table" id="leaderboardTable">
+                <thead></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card-subtle">
+            <h3 class="subhead">Replicate summary for selected treatment</h3>
+            <div id="replicateSummary" class="summary-text"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" data-panel="sensitivity" hidden>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h1>Sensitivity analysis</h1>
+            <p class="lead">Enter alternative numeric assumptions directly and test how the selected comparison changes.</p>
+          </div>
+          <button class="btn" id="btnRunSensitivity" type="button">Run sensitivity</button>
+        </div>
+
+        <div class="grid-3">
+          <div class="card-subtle">
+            <h3 class="subhead">Scenario 1</h3>
+            <div class="scenario-grid" data-scenario="1"></div>
+          </div>
+          <div class="card-subtle">
+            <h3 class="subhead">Scenario 2</h3>
+            <div class="scenario-grid" data-scenario="2"></div>
+          </div>
+          <div class="card-subtle">
+            <h3 class="subhead">Scenario 3</h3>
+            <div class="scenario-grid" data-scenario="3"></div>
+          </div>
+        </div>
+
+        <div class="card-subtle">
+          <h3 class="subhead">Scenario results</h3>
+          <div class="table-wrap">
+            <table class="table" id="sensitivityTable">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" data-panel="report" hidden>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h1>Report</h1>
+            <p class="lead">Generate a concise, print-ready BCA report for the current comparison.</p>
+          </div>
+          <div class="inline-actions">
+            <button class="btn" id="btnPreviewReport" type="button">Preview report</button>
+            <button class="btn btn-secondary" id="btnDownloadReport" type="button">Download report</button>
+          </div>
+        </div>
+        <div id="reportPreview" class="report-preview"></div>
+      </div>
+    </section>
+
+    <section class="tab-panel" data-panel="help" hidden>
+      <div class="grid-2">
+        <div class="card">
+          <h1>Help and FAQ</h1>
+          <div class="chip-row">
+            <button class="chip" type="button" data-faq="missing-results">Why are results missing?</button>
+            <button class="chip" type="button" data-faq="empty-rankings">Why is the ranking empty?</button>
+            <button class="chip" type="button" data-faq="template-structure">How should I structure the workbook?</button>
+            <button class="chip" type="button" data-faq="control-selection">How does the tool identify the control?</button>
+          </div>
+          <div id="faqAnswer" class="faq-answer"></div>
+        </div>
+        <div class="card">
+          <h2>Quick reminders</h2>
+          <ul class="workflow-list">
+            <li>Use the official project template.</li>
+            <li>Enter one row per replicate plot.</li>
+            <li>Keep numeric cells numeric. Do not add currency symbols or text inside numeric fields.</li>
+            <li>If the wrong control is selected automatically, choose the correct one in the Data tab and rerun the analysis.</li>
+            <li>If the same treatment is selected twice in side-by-side mode, the tool will warn you before comparing.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="lib/jszip.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
